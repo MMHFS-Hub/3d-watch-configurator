@@ -10,13 +10,13 @@
 @property --wall {
   syntax: "<color>";
   inherits: true;
-  initial-value: #24443a;
+  initial-value: #141517;
 }
 
 @property --ink {
   syntax: "<color>";
   inherits: true;
-  initial-value: #f3ecd9;
+  initial-value: #f4efe3;
 }
 
 @theme {
@@ -46,8 +46,13 @@
     }
   }
 
+  /* No other colour above the first line or below the last one. */
+  html {
+    overscroll-behavior-y: none;
+  }
+
   body {
-    background: #24443a;
+    background: #141517;
     font-size: 1.125rem;
     line-height: 1.5;
   }

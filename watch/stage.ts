@@ -88,11 +88,12 @@ export class Stage {
 
   wear(options: Options) {
     this.watch.wear(options);
-    const { wall } = DIALS[options.dial];
-    if (wall === this.wall) return;
-    this.wall = wall;
+    const dial = DIALS[options.dial];
+    if (dial.wall === this.wall) return;
+    this.wall = dial.wall;
     this.studio?.dispose();
-    this.studio = photographStudio(this.renderer, new Color(wall));
+    const mirrored = "mirrors" in dial ? dial.mirrors : dial.wall;
+    this.studio = photographStudio(this.renderer, new Color(mirrored));
     this.scene.environment = this.studio.texture;
   }
 

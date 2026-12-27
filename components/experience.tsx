@@ -134,7 +134,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
         ref={canvas}
         role="img"
         aria-label="A mechanical wristwatch in 3D. It shows your time, and its wheels turn."
-        className={`fixed inset-0 h-lvh w-full touch-pan-y transition-opacity duration-700 ${state === "ready" ? "opacity-100" : "opacity-0"}`}
+        className={`fixed inset-0 h-lvh w-full cursor-grab touch-pan-y transition-opacity select-none active:cursor-grabbing duration-700 ${state === "ready" ? "opacity-100" : "opacity-0"}`}
       />
       {state !== "ready" && <Poster failed={state === "failed"} />}
 
@@ -156,7 +156,8 @@ export function Experience({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main ref={story} className="relative z-10">
+      {/* The text lies over the watch, but the mouse goes through it to the watch. */}
+      <main ref={story} className="pointer-events-none relative z-10">
         <Step
           name="start"
           long="min-h-svh"
@@ -287,7 +288,7 @@ function Poster({ failed }: { failed: boolean }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`${BASE}/poster.webp`}
-        alt="Wristwatch with a green dial, a steel case and a tan strap. A crescent-shaped window shows the wheels."
+        alt="Black wristwatch. A crescent-shaped window shows its golden wheels."
         className="absolute top-[4%] left-0 h-[56%] w-full scale-200 object-contain wide:top-[2%] wide:left-[42%] wide:h-[96%] wide:w-[57%]"
         fetchPriority="high"
       />

@@ -31,6 +31,7 @@ const metal = (
 
 const STEEL = "#d3d6d9";
 const GILT = "#dcb673";
+const ENGRAVED = "#5f431a";
 
 /** One recipe for every material name that model/parts.py uses. */
 const RECIPES: Record<string, Recipe> = {
@@ -70,7 +71,7 @@ const RECIPES: Record<string, Recipe> = {
   rotor: metal("#75726d", 0.3, { finish: "circular", anisotropy: 0.66 }),
   "rotor-web": metal("#a9a6a0", 0.3, { finish: "circular", anisotropy: 0.66 }),
   "rotor-edge": metal("#dedbd4", 0.1),
-  engraved: metal("#5f431a", 0.45, { shadow: 0.4 }),
+  engraved: metal(ENGRAVED, 0.45, { shadow: 0.4 }),
   ruby: {
     color: "#a50d36",
     roughness: 0.07,
@@ -133,6 +134,7 @@ export function createMaterials(): Materials {
     out[`${name}-lit`] = make(`${name}-lit`, { ...RECIPES[name], ...glow });
   }
   out.hairspring = make("hairspring", { ...RECIPES.blue, breathing: true });
+  out["engraved-back"] = make("engraved-back", RECIPES.engraved);
   return out;
 }
 
@@ -147,6 +149,7 @@ export function paint(materials: Materials, options: Options) {
   materials.case.roughness = black ? 0.2 : 0.09;
   materials["case-brushed"].color.set(body);
   materials["case-brushed"].roughness = black ? 0.38 : 0.3;
+  materials["engraved-back"].color.set(black ? "#f0c274" : ENGRAVED);
 
   // hands and marks follow the case, but stay readable on a black watch
   const trim = black ? "#d6d9dc" : body;

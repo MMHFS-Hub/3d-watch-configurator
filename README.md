@@ -18,7 +18,7 @@ Scroll to take it apart, slow its ticking down, then design your own and send it
 - Pick the case, dial, hours and strap, and put a name on the dial in any language
 - Send your watch as a link, or save it as a picture
 
-| Three of 225 designs                                                 | Taken apart                                                       | On a phone                              |
+| Three of 270 designs                                                 | Taken apart                                                       | On a phone                              |
 | -------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------- |
 | ![A blue, a copper and an ivory watch with names](docs/designs.webp) | ![All layers of the watch, one behind the other](docs/apart.webp) | ![The page on a phone](docs/phone.webp) |
 
@@ -45,7 +45,7 @@ Then open http://localhost:3000.
 
 | Command         | What it does                                                            |
 | --------------- | ----------------------------------------------------------------------- |
-| `npm test`      | Runs the 31 tests                                                       |
+| `npm test`      | Runs the 34 tests                                                       |
 | `npm run lint`  | Checks the code style                                                   |
 | `npm run build` | Writes the finished site to `out/`                                      |
 | `npm run model` | Builds the watch again (first: `pip install -r model/requirements.txt`) |
@@ -60,7 +60,7 @@ components/   text, part names, controls and the designer
 lib/          all choices of a visitor, and the link that holds them
 model/        Python: outlines, wheels, case, strap and the check of the teeth
 watch/        three.js: movement, metal, light, camera and the scroll story
-tests/        tests for the movement, the story and the link
+tests/        tests for the movement, the watch, the story and the link
 ```
 
 On a MacBook it runs at 120 pictures a second in full sharpness (measured in December 2026). On slow devices the picture gets fewer pixels until it runs smoothly. Visitors who ask their device for less motion get still scenes, and browsers without 3D show a picture.

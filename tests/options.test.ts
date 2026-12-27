@@ -34,6 +34,21 @@ describe("the link to a watch", () => {
     expect(fromQuery(toQuery(options))).toEqual(options);
   });
 
+  it("still opens links from when the first watch was green", () => {
+    const green = {
+      metal: "steel",
+      dial: "green",
+      marks: "bars",
+      strap: "tan",
+    };
+    expect(fromQuery("?name=Sarah")).toEqual({ ...green, name: "Sarah" });
+    expect(fromQuery("?dial=blue")).toEqual({
+      ...green,
+      dial: "blue",
+      name: "",
+    });
+  });
+
   it("ignores what it doesn't know", () => {
     const query = "?case=gold&dial=__proto__&hours=constructor&strap=&other=1";
     expect(fromQuery(query)).toEqual(START);

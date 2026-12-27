@@ -85,6 +85,12 @@ const COVERS = [
   ["plate"],
 ];
 
+/** Parts that need another material than the rest of their kind. */
+const OWN: Record<string, string> = {
+  "hairspring blue": "hairspring",
+  "back engraved": "engraved-back",
+};
+
 const NAME = { x: 6.55, y: -4.35, width: 9.4, height: 2.35 };
 
 /** Loads the packed model. Some hosts unpack .gz files on the way, others don't. */
@@ -143,12 +149,9 @@ export class Watch {
       node.traverse((o) => {
         if (!(o instanceof Mesh)) return;
         const kind = (o.material as MeshPhysicalMaterial).name;
-        const material =
-          node.name === "hairspring" && kind === "blue"
-            ? this.materials.hairspring
-            : this.materials[kind];
-        const mesh = new Mesh(unpack(o, pivot), material);
-        mesh.userData.kind = kind;
+        const look = OWN[`${node.name} ${kind}`] ?? kind;
+        const mesh = new Mesh(unpack(o, pivot), this.materials[look]);
+        mesh.userData.look = look;
         const glass = kind === "glass";
         mesh.castShadow = !glass && kind !== "print" && kind !== "engraved";
         mesh.receiveShadow = !glass && kind !== "leather" && kind !== "stitch";
@@ -238,10 +241,10 @@ export class Watch {
     for (const [other, part] of this.parts) {
       for (const mesh of part.children) {
         if (!(mesh instanceof Mesh)) continue;
-        const kind = mesh.userData.kind as string;
-        const lit = other === name && `${kind}-lit` in this.materials;
-        if (kind !== "blue")
-          mesh.material = this.materials[lit ? `${kind}-lit` : kind];
+        const look = mesh.userData.look as string | undefined;
+        if (!look) continue; // the visitor's name
+        const lit = other === name && `${look}-lit` in this.materials;
+        mesh.material = this.materials[lit ? `${look}-lit` : look];
       }
     }
   }

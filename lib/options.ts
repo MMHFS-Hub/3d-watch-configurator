@@ -8,6 +8,16 @@ export const METALS = {
 
 /** `wall` is the colour of the room around the watch, and of the page. `light` is the text on it. */
 export const DIALS = {
+  black: {
+    label: "Black",
+    dial: "#2a2c31",
+    print: "#f3ecd9",
+    wall: "#141517",
+    /** Black metal needs something brighter than a black room to mirror. */
+    mirrors: "#3b3e44",
+    light: "#f4efe3",
+    lacquer: true,
+  },
   green: {
     label: "Forest",
     dial: "#0b5a41",
@@ -75,6 +85,15 @@ export type Options = {
 export const NAME_LENGTH = 18;
 
 export const START: Options = {
+  metal: "black",
+  dial: "black",
+  marks: "bars",
+  strap: "black",
+  name: "",
+};
+
+/** The first watch used to be green. Links from then leave out what was like it. */
+const BEFORE: Options = {
   metal: "steel",
   dial: "green",
   marks: "bars",
@@ -102,27 +121,27 @@ export function cutName(name: string) {
   return letters.slice(0, NAME_LENGTH).join("");
 }
 
-/** Only what differs from the first watch goes into the link. */
+const PARTS = ["metal", "dial", "marks", "strap"] as const;
+
+/** The first watch needs no link of its own. All others say what they are made of. */
 export function toQuery(options: Options) {
-  const query = new URLSearchParams();
-  for (const part of ["metal", "dial", "marks", "strap"] as const) {
-    if (options[part] !== START[part]) query.set(KEYS[part], options[part]);
-  }
   const name = options.name.trim();
+  if (!name && PARTS.every((part) => options[part] === START[part])) return "";
+  const query = new URLSearchParams();
+  for (const part of PARTS) query.set(KEYS[part], options[part]);
   if (name) query.set("name", name);
-  const text = query.toString();
-  return text ? `?${text}` : "";
+  return `?${query}`;
 }
 
-/** Reads a link. Anything unknown is replaced by the first choice. */
+/** Reads a link. Anything unknown is left out. */
 export function fromQuery(text: string): Options {
   const query = new URLSearchParams(text);
-  const pick = <P extends keyof typeof TABLES>(part: P): Options[P] => {
-    const value = query.get(KEYS[part]) ?? "";
-    return (
-      Object.hasOwn(TABLES[part], value) ? value : START[part]
-    ) as Options[P];
-  };
+  const isKnown = (part: keyof typeof TABLES) =>
+    Object.hasOwn(TABLES[part], query.get(KEYS[part]) ?? "");
+  const isWatch = Boolean(query.get("name")?.trim()) || PARTS.some(isKnown);
+  const rest = isWatch ? BEFORE : START;
+  const pick = <P extends keyof typeof TABLES>(part: P) =>
+    (isKnown(part) ? query.get(KEYS[part]) : rest[part]) as Options[P];
   return {
     metal: pick("metal"),
     dial: pick("dial"),

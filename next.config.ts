@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Every page is plain HTML, so the dashboard can run on any host.
+  // Every page is plain HTML, so the watch can run on any host.
   output: "export",
   trailingSlash: true,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
