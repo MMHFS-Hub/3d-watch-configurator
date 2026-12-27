@@ -132,7 +132,7 @@ export class Show {
     const by = (e.clientX - this.held.x) * 0.45;
     spin.y += by;
     spin.x = MathUtils.clamp(spin.x + (e.clientY - this.held.y) * 0.3, -50, 50);
-    this.momentum = by;
+    this.momentum = MathUtils.clamp(by, -6, 6);
     this.held = { id: e.pointerId, x: e.clientX, y: e.clientY };
   }
 
@@ -195,7 +195,11 @@ export class Show {
 
   /** After dragging: the watch keeps its turn while you design, and turns back in the story. */
   private settle(passed: number) {
-    if (this.held) return;
+    if (this.held) {
+      // whoever stops before letting go doesn't want it to spin on
+      this.momentum *= Math.exp(-passed * 14);
+      return;
+    }
     const { spin } = this.stage;
     spin.y += this.momentum;
     this.momentum *= Math.exp(-passed * 4);
