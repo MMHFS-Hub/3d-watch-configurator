@@ -1,0 +1,6 @@
+numpy
+shapely>=2.1
+triangle
+embreex
+uharfbuzz
+fonttools
