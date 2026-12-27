@@ -20,14 +20,13 @@ import { WheelTable } from "./wheel-table";
 import { Wordmark } from "./wordmark";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const CODE = "https://github.com/MMHFS-Hub/3d-watch-configurator";
-const FIVERR = "https://www.fiverr.com/hammadwebexpert";
 
 const DESIGN = STEPS.indexOf("design");
 
 type State = "loading" | "ready" | "failed";
 
-export function Experience() {
+/** The whole story. `children` is what the last step says. */
+export function Experience({ children }: { children: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const story = useRef<HTMLElement>(null);
   const tick = useRef<Tick | null>(null);
@@ -257,21 +256,7 @@ export function Experience() {
           long="min-h-svh"
           place="items-start justify-center pt-24 text-center lg:pt-32"
         >
-          <div className="max-w-2xl">
-            <h2>Want this for your product?</h2>
-            <p className="mx-auto mt-5 max-w-lg text-soft">
-              Lamha is an invented brand. The watch and this page are a demo by
-              Muhammad Hammad, full stack developer.
-            </p>
-            <p className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              <a href={FIVERR} className="button button-main">
-                Message me on Fiverr
-              </a>
-              <a href={CODE} className="text-link py-1">
-                See the code
-              </a>
-            </p>
-          </div>
+          <div className="max-w-2xl">{children}</div>
         </Step>
       </main>
 
