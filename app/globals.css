@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* The same rule as in watch/show.ts: text beside the watch, or below it. */
+@custom-variant wide (@media (min-aspect-ratio: 95/100));
+@custom-variant max-wide (@media not (min-aspect-ratio: 95/100));
+@custom-variant short (@media (max-height: 740px));
+@custom-variant flat (@media (max-height: 480px));
+
+/* The colour of the room can change softly when a visitor picks another dial. */
+@property --wall {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #24443a;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3ecd9;
+}
+
+@theme {
+  --font-sans:
+    "Jost Variable", "Noto Nastaliq Urdu", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-wall: var(--wall);
+  --color-ink: var(--ink);
+  --color-deep: var(--deep);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+
+    /* a phone on its side */
+    @media (max-height: 480px) and (min-aspect-ratio: 95/100) {
+      font-size: 72%;
+    }
+  }
+
+  body {
+    background: #24443a;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2 {
+    font-weight: 380;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, min(1.3rem + 5vw, 14svh), 6rem);
+    line-height: 0.98;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, min(1.35rem + 3vw, 11svh), 4.25rem);
+    line-height: 1.02;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  button,
+  label {
+    cursor: pointer;
+  }
+
+  [data-away] * {
+    pointer-events: none !important;
+  }
+}
+
+/* A paper wall with a lamp on it, darker towards the corners. */
+@utility room {
+  --deep: color-mix(in oklab, var(--wall), #000 46%);
+  --soft: color-mix(in oklab, var(--ink), var(--wall) 24%);
+  --line: color-mix(in oklab, var(--ink), transparent 68%);
+  background: radial-gradient(
+      ellipse 78% 82% at var(--lamp-x, 66%) 42%,
+      color-mix(in oklab, var(--wall), #fff 13%),
+      var(--wall) 44%,
+      color-mix(in oklab, var(--wall), #000 52%) 118%
+    )
+    fixed;
+  transition:
+    --wall 0.7s ease,
+    --ink 0.7s ease;
+}
+
+@utility button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  padding: 0.5rem 1.5rem 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 480;
+  line-height: 1.2;
+}
+
+@utility button-main {
+  background: var(--ink);
+  color: color-mix(in oklab, var(--wall), #000 58%);
+
+  &:hover {
+    background: color-mix(in oklab, var(--ink), #fff 45%);
+  }
+}
+
+@utility button-line {
+  border: 1px solid var(--line);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Round samples of metal, dial and leather. */
+@utility sample {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  outline: 1px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color 0.15s;
+
+  label:hover & {
+    outline-color: var(--line);
+  }
+
+  input:checked + & {
+    outline: 2px solid var(--ink);
+  }
+
+  input:focus-visible + & {
+    outline: 2px solid var(--ink);
+    box-shadow: 0 0 0 8px var(--line);
+  }
+}
+
+@utility sample-metal {
+  background: linear-gradient(
+    118deg,
+    color-mix(in oklab, var(--c), #fff 70%) 8%,
+    var(--c) 34%,
+    color-mix(in oklab, var(--c), #000 48%) 52%,
+    color-mix(in oklab, var(--c), #fff 42%) 60%,
+    color-mix(in oklab, var(--c), #000 22%) 92%
+  );
+}
+
+@utility sample-dial {
+  --bright: color-mix(in oklab, var(--c), #fff 34%);
+  --dim: color-mix(in oklab, var(--c), #000 44%);
+  background: conic-gradient(
+    from 20deg,
+    var(--bright),
+    var(--dim) 22%,
+    var(--dim) 30%,
+    var(--bright) 50%,
+    var(--dim) 72%,
+    var(--dim) 80%,
+    var(--bright)
+  );
+}
+
+@utility sample-strap {
+  background: var(--c);
+
+  &::after {
+    content: "";
+    display: block;
+    height: 100%;
+    border: 1.5px dashed var(--t);
+    border-radius: 50%;
+    scale: 0.74;
+  }
+}
+
+/* Keeps text readable where the watch reaches under it. */
+@utility veil {
+  --dark: color-mix(in oklab, var(--wall), #000 36%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -50vw -100vh;
+    background: linear-gradient(
+      to top,
+      var(--dark) calc(100vh + 42svh),
+      transparent calc(100vh + 62svh)
+    );
+
+    @variant wide {
+      display: none;
+    }
+  }
+}
+
+/* The same for the close-up, which fills a wide screen too. */
+@utility veil-side {
+  &::before {
+    @variant wide {
+      display: block;
+      inset: -100vh 42% -100vh -50vw;
+      background: linear-gradient(
+        to right,
+        var(--dark) 52%,
+        color-mix(in oklab, var(--dark), transparent 26%) 72%,
+        color-mix(in oklab, var(--dark), transparent 72%) 88%,
+        transparent
+      );
+    }
+  }
+}
+
+/* A row of choices with words instead of colours. */
+@utility choice {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.25rem 0.875rem 0.375rem;
+  white-space: nowrap;
+
+  label:hover & {
+    border-color: var(--soft);
+  }
+
+  input:checked + & {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: color-mix(in oklab, var(--wall), #000 58%);
+  }
+
+  input:focus-visible + & {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+}
