@@ -5,7 +5,7 @@ import {
   MeshPhysicalMaterial,
   type MeshPhysicalMaterialParameters,
   OneFactor,
-  ZeroFactor,
+  OneMinusSrcAlphaFactor,
 } from "three";
 import { DIALS, METALS, STRAPS, type Options } from "../lib/options";
 import { decorate, type Finish } from "./finishes";
@@ -15,6 +15,7 @@ type Recipe = MeshPhysicalMaterialParameters & {
   breathing?: boolean;
   shadow?: number;
   lamp?: number;
+  clear?: boolean;
 };
 
 const metal = (
@@ -91,7 +92,7 @@ const RECIPES: Record<string, Recipe> = {
   stitch: { color: "#e8d9bd", roughness: 0.85, metalness: 0 },
   hole: { color: "#120b07", roughness: 0.9, metalness: 0 },
 
-  // Clear glass adds its reflections to the picture and nothing else.
+  // Clear glass shows its reflections and nothing else.
   glass: {
     color: "#000000",
     roughness: 0.02,
@@ -101,24 +102,24 @@ const RECIPES: Record<string, Recipe> = {
     blending: CustomBlending,
     blendEquation: AddEquation,
     blendSrc: OneFactor,
-    blendDst: OneFactor,
-    blendSrcAlpha: ZeroFactor,
-    blendDstAlpha: OneFactor,
+    blendDst: OneMinusSrcAlphaFactor,
     depthWrite: false,
     shadow: 0,
     lamp: 0,
+    clear: true,
   },
 };
 
 export type Materials = Record<string, MeshPhysicalMaterial>;
 
 function make(name: string, recipe: Recipe) {
-  const { finish, breathing, shadow, lamp, ...look } = recipe;
+  const { finish, breathing, shadow, lamp, clear, ...look } = recipe;
   return decorate(new MeshPhysicalMaterial({ name, ...look }), {
     finish,
     breathing,
     shadow,
     lamp,
+    clear,
   });
 }
 

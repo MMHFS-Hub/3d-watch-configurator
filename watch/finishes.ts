@@ -155,12 +155,20 @@ type Options = {
   shadow?: number;
   /** How strongly the lamp itself is mirrored. */
   lamp?: number;
+  /** Clear glass: only its reflections cover what is behind it. */
+  clear?: boolean;
 };
 
 /** Adds a finish and the soft shadows of the model to a normal material. */
 export function decorate(
   material: MeshPhysicalMaterial,
-  { finish = "none", breathing = false, shadow = 1, lamp = 0.7 }: Options = {},
+  {
+    finish = "none",
+    breathing = false,
+    shadow = 1,
+    lamp = 0.7,
+    clear = false,
+  }: Options = {},
 ) {
   material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
     shader.uniforms.apart = shared.apart;
@@ -233,9 +241,16 @@ export function decorate(
           clearcoatSpecularIndirect *= open;
           clearcoatSpecularDirect *= 0.06;
         #endif`,
+      )
+      .replace(
+        "#include <dithering_fragment>",
+        clear
+          ? /* glsl */ `#include <dithering_fragment>
+        gl_FragColor.a = max(max(gl_FragColor.r, gl_FragColor.g), gl_FragColor.b);`
+          : "#include <dithering_fragment>",
       );
   };
   material.customProgramCacheKey = () =>
-    `${finish}-${breathing}-${shadow}-${lamp}`;
+    `${finish}-${breathing}-${shadow}-${lamp}-${clear}`;
   return material;
 }
