@@ -7,7 +7,7 @@ Scroll to take it apart, slow its ticking down, then design your own and send it
 
 [![The watch runs, comes apart, shows its wheels and changes its colours](docs/preview.webp)](https://mmhfs-hub.github.io/3d-watch-configurator/)
 
-> Demo project. Lamha is an invented brand, and you can't buy this watch.
+> My own project. Lamha is an invented brand, and you can't buy this watch.
 
 ## What you can do with it
 
@@ -69,7 +69,7 @@ On a MacBook it runs at 120 pictures a second in full sharpness (measured in Dec
 
 A shoe, a lamp, a sofa or a machine works the same way: your product in 3D, a story while people scroll, and a designer that knows your colours, prices and rules. What you need is a 3D file of the product, or drawings to build one from. It can go into a WooCommerce or Next.js shop.
 
-**Muhammad Hammad**, full stack developer: [Fiverr](https://www.fiverr.com/hammadwebexpert) · [CodesKitchen](https://codeskitchen.com) · [more projects](https://github.com/MMHFS-Hub)
+Made by **Muhammad Hammad**, full stack developer. See his [other projects](https://github.com/MMHFS-Hub).
 
 ## License
 
